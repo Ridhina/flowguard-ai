@@ -1,0 +1,76 @@
+{
+  "sample_id": "hiring",
+  "title": "Candidate Screening & Hiring",
+  "domain": "Talent Acquisition",
+  "status": "unverified",
+  "notes": "Draft gold labels generated for Phase 1; please verify activity boundaries, labels, and compliance flags by hand.",
+  "process_text": "When a candidate applies for an open role on the careers page, the Applicant Tracking System automatically parses contact fields and sends an acknowledgment email. An AI screening tool scores each candidate's resume and cover letter against the job requirements and shortlists top applicants. A recruiter reviews the AI shortlist and selects candidates for technical interviews. The hiring panel conducts live interviews and records structured feedback in the ATS. After interviews conclude, the hiring manager decides whom to extend an offer to, and HR generates and emails the formal offer letter.",
+  "expected_activities": [
+    {
+      "id": "ACT-001",
+      "name": "Parse application and send acknowledgment",
+      "actor": "Applicant Tracking System",
+      "depends_on": [],
+      "source_quote": "the Applicant Tracking System automatically parses contact fields and sends an acknowledgment email",
+      "label": "AUTOMATION",
+      "personal_data": true,
+      "affects_individual": false,
+      "needs_review": false
+    },
+    {
+      "id": "ACT-002",
+      "name": "Score resume and shortlist candidates with AI",
+      "actor": "AI Screening Tool",
+      "depends_on": ["ACT-001"],
+      "source_quote": "An AI screening tool scores each candidate's resume and cover letter against the job requirements and shortlists top applicants",
+      "label": "AI",
+      "personal_data": true,
+      "affects_individual": true,
+      "needs_review": true
+    },
+    {
+      "id": "ACT-003",
+      "name": "Review shortlist and select interviewees",
+      "actor": "Recruiter",
+      "depends_on": ["ACT-002"],
+      "source_quote": "A recruiter reviews the AI shortlist and selects candidates for technical interviews",
+      "label": "HUMAN",
+      "personal_data": true,
+      "affects_individual": true,
+      "needs_review": false
+    },
+    {
+      "id": "ACT-004",
+      "name": "Conduct interviews and record feedback",
+      "actor": "Hiring Panel",
+      "depends_on": ["ACT-003"],
+      "source_quote": "The hiring panel conducts live interviews and records structured feedback in the ATS",
+      "label": "HUMAN",
+      "personal_data": true,
+      "affects_individual": true,
+      "needs_review": false
+    },
+    {
+      "id": "ACT-005",
+      "name": "Decide final offer recipient",
+      "actor": "Hiring Manager",
+      "depends_on": ["ACT-004"],
+      "source_quote": "the hiring manager decides whom to extend an offer to",
+      "label": "HUMAN",
+      "personal_data": true,
+      "affects_individual": true,
+      "needs_review": false
+    },
+    {
+      "id": "ACT-006",
+      "name": "Generate and email formal offer letter",
+      "actor": "HR System / HR",
+      "depends_on": ["ACT-005"],
+      "source_quote": "HR generates and emails the formal offer letter",
+      "label": "AUTOMATION",
+      "personal_data": true,
+      "affects_individual": true,
+      "needs_review": false
+    }
+  ]
+}

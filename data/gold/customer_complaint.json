@@ -1,0 +1,54 @@
+{
+  "sample_id": "customer_complaint",
+  "title": "Customer Complaint Triage & Resolution",
+  "domain": "Customer Support",
+  "status": "unverified",
+  "notes": "Draft gold labels generated for Phase 1; please verify activity boundaries, labels, and compliance flags by hand.",
+  "process_text": "When a customer submits a complaint via the support web form, the ticketing system automatically creates a ticket and assigns a tracking ID. An AI triage assistant reads the complaint text, detects customer sentiment and urgency, and drafts an initial empathetic response along with a compensation recommendation. For billing disputes or high-severity complaints, a support specialist reviews the AI draft and approves any refund or escalation. Otherwise, the system logs the resolution in the CRM and sends a satisfaction survey to the customer.",
+  "expected_activities": [
+    {
+      "id": "ACT-001",
+      "name": "Create support ticket and assign tracking ID",
+      "actor": "Ticketing System",
+      "depends_on": [],
+      "source_quote": "the ticketing system automatically creates a ticket and assigns a tracking ID",
+      "label": "AUTOMATION",
+      "personal_data": true,
+      "affects_individual": false,
+      "needs_review": false
+    },
+    {
+      "id": "ACT-002",
+      "name": "Analyze sentiment and draft response with AI",
+      "actor": "AI Triage Assistant",
+      "depends_on": ["ACT-001"],
+      "source_quote": "An AI triage assistant reads the complaint text, detects customer sentiment and urgency, and drafts an initial empathetic response along with a compensation recommendation",
+      "label": "AI",
+      "personal_data": true,
+      "affects_individual": true,
+      "needs_review": true
+    },
+    {
+      "id": "ACT-003",
+      "name": "Review AI draft and approve refund or escalation",
+      "actor": "Support Specialist",
+      "depends_on": ["ACT-002"],
+      "source_quote": "a support specialist reviews the AI draft and approves any refund or escalation",
+      "label": "HUMAN",
+      "personal_data": true,
+      "affects_individual": true,
+      "needs_review": false
+    },
+    {
+      "id": "ACT-004",
+      "name": "Log resolution in CRM and send survey",
+      "actor": "CRM System",
+      "depends_on": ["ACT-003"],
+      "source_quote": "the system logs the resolution in the CRM and sends a satisfaction survey to the customer",
+      "label": "AUTOMATION",
+      "personal_data": true,
+      "affects_individual": false,
+      "needs_review": false
+    }
+  ]
+}

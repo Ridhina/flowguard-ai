@@ -1,0 +1,76 @@
+{
+  "sample_id": "hr_leave",
+  "title": "HR Employee Leave Request",
+  "domain": "Human Resources",
+  "status": "unverified",
+  "notes": "Draft gold labels generated for Phase 1; please verify activity boundaries, labels, and compliance flags by hand.",
+  "process_text": "When an employee submits a leave request through the HR portal, the system automatically checks their remaining annual leave balance in the HRIS database. If the employee has insufficient leave balance, the portal sends an automatic rejection email with the updated balance details. If sufficient balance exists, an AI assistant summarizes the team's overlapping leave schedule and project deadlines for the requested dates. Next, the line manager reviews the summary and either approves or declines the leave request. Once approved, the HRIS calendar is updated and a confirmation email is sent to the employee.",
+  "expected_activities": [
+    {
+      "id": "ACT-001",
+      "name": "Submit leave request",
+      "actor": "Employee",
+      "depends_on": [],
+      "source_quote": "When an employee submits a leave request through the HR portal",
+      "label": "HUMAN",
+      "personal_data": true,
+      "affects_individual": true,
+      "needs_review": false
+    },
+    {
+      "id": "ACT-002",
+      "name": "Check remaining leave balance",
+      "actor": "HR Portal / HRIS",
+      "depends_on": ["ACT-001"],
+      "source_quote": "the system automatically checks their remaining annual leave balance in the HRIS database",
+      "label": "AUTOMATION",
+      "personal_data": true,
+      "affects_individual": true,
+      "needs_review": false
+    },
+    {
+      "id": "ACT-003",
+      "name": "Send automatic insufficient-balance rejection",
+      "actor": "HR Portal",
+      "depends_on": ["ACT-002"],
+      "source_quote": "the portal sends an automatic rejection email with the updated balance details",
+      "label": "AUTOMATION",
+      "personal_data": true,
+      "affects_individual": true,
+      "needs_review": false
+    },
+    {
+      "id": "ACT-004",
+      "name": "Summarize team schedule and project deadlines",
+      "actor": "AI Assistant",
+      "depends_on": ["ACT-002"],
+      "source_quote": "an AI assistant summarizes the team's overlapping leave schedule and project deadlines for the requested dates",
+      "label": "AI",
+      "personal_data": true,
+      "affects_individual": true,
+      "needs_review": true
+    },
+    {
+      "id": "ACT-005",
+      "name": "Review summary and approve or decline leave",
+      "actor": "Line Manager",
+      "depends_on": ["ACT-004"],
+      "source_quote": "the line manager reviews the summary and either approves or declines the leave request",
+      "label": "HUMAN",
+      "personal_data": true,
+      "affects_individual": true,
+      "needs_review": false
+    },
+    {
+      "id": "ACT-006",
+      "name": "Update HRIS calendar and send confirmation",
+      "actor": "HRIS System",
+      "depends_on": ["ACT-005"],
+      "source_quote": "the HRIS calendar is updated and a confirmation email is sent to the employee",
+      "label": "AUTOMATION",
+      "personal_data": true,
+      "affects_individual": true,
+      "needs_review": false
+    }
+  ]
+}

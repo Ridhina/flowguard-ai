@@ -1,0 +1,65 @@
+{
+  "sample_id": "loan_approval",
+  "title": "Personal Loan Application & Approval",
+  "domain": "Financial Services",
+  "status": "unverified",
+  "notes": "Draft gold labels generated for Phase 1; please verify activity boundaries, labels, and compliance flags by hand.",
+  "process_text": "An applicant completes an online personal loan form with their identity, income, and requested loan amount. An automated integration verifies the applicant's identity documents and pulls their credit score from the credit bureau API. An AI risk model then evaluates the applicant's bank statements and debt-to-income narrative to generate a creditworthiness risk score and recommendation. For applications flagged as medium or high risk, a senior loan officer manually reviews the AI risk report and makes the final lending decision. Finally, the core banking system sends the formal approval or decline letter to the applicant and logs the decision for audit.",
+  "expected_activities": [
+    {
+      "id": "ACT-001",
+      "name": "Submit online personal loan application",
+      "actor": "Applicant",
+      "depends_on": [],
+      "source_quote": "An applicant completes an online personal loan form with their identity, income, and requested loan amount",
+      "label": "HUMAN",
+      "personal_data": true,
+      "affects_individual": true,
+      "needs_review": false
+    },
+    {
+      "id": "ACT-002",
+      "name": "Verify identity and pull credit score",
+      "actor": "Verification Integration",
+      "depends_on": ["ACT-001"],
+      "source_quote": "An automated integration verifies the applicant's identity documents and pulls their credit score from the credit bureau API",
+      "label": "AUTOMATION",
+      "personal_data": true,
+      "affects_individual": true,
+      "needs_review": false
+    },
+    {
+      "id": "ACT-003",
+      "name": "Generate AI creditworthiness risk score",
+      "actor": "AI Risk Model",
+      "depends_on": ["ACT-002"],
+      "source_quote": "An AI risk model then evaluates the applicant's bank statements and debt-to-income narrative to generate a creditworthiness risk score and recommendation",
+      "label": "AI",
+      "personal_data": true,
+      "affects_individual": true,
+      "needs_review": true
+    },
+    {
+      "id": "ACT-004",
+      "name": "Manually review flagged loan application",
+      "actor": "Senior Loan Officer",
+      "depends_on": ["ACT-003"],
+      "source_quote": "a senior loan officer manually reviews the AI risk report and makes the final lending decision",
+      "label": "HUMAN",
+      "personal_data": true,
+      "affects_individual": true,
+      "needs_review": false
+    },
+    {
+      "id": "ACT-005",
+      "name": "Send decision letter and log audit record",
+      "actor": "Core Banking System",
+      "depends_on": ["ACT-004"],
+      "source_quote": "the core banking system sends the formal approval or decline letter to the applicant and logs the decision for audit",
+      "label": "AUTOMATION",
+      "personal_data": true,
+      "affects_individual": true,
+      "needs_review": false
+    }
+  ]
+}

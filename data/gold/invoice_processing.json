@@ -1,0 +1,65 @@
+{
+  "sample_id": "invoice_processing",
+  "title": "Accounts Payable Invoice Processing",
+  "domain": "Finance & Procurement",
+  "status": "unverified",
+  "notes": "Draft gold labels generated for Phase 1; please verify activity boundaries, labels, and compliance flags by hand.",
+  "process_text": "Vendors email PDF invoices to the accounts payable inbox. An AI document extraction service reads unstructured invoice PDFs and extracts vendor name, line items, tax, and total amount. An automated workflow validates the extracted totals against the purchase order in the ERP system. If the invoice matches the PO and is under 5,000 dollars, the ERP schedules payment automatically. If there is a mismatch or the amount exceeds 5,000 dollars, an accounts payable clerk inspects the discrepancy and approves or rejects payment.",
+  "expected_activities": [
+    {
+      "id": "ACT-001",
+      "name": "Receive vendor PDF invoice",
+      "actor": "Vendor / AP Inbox",
+      "depends_on": [],
+      "source_quote": "Vendors email PDF invoices to the accounts payable inbox",
+      "label": "AUTOMATION",
+      "personal_data": false,
+      "affects_individual": false,
+      "needs_review": false
+    },
+    {
+      "id": "ACT-002",
+      "name": "Extract invoice fields from unstructured PDF",
+      "actor": "AI Document Extraction Service",
+      "depends_on": ["ACT-001"],
+      "source_quote": "An AI document extraction service reads unstructured invoice PDFs and extracts vendor name, line items, tax, and total amount",
+      "label": "AI",
+      "personal_data": false,
+      "affects_individual": false,
+      "needs_review": false
+    },
+    {
+      "id": "ACT-003",
+      "name": "Validate invoice totals against purchase order",
+      "actor": "ERP Workflow",
+      "depends_on": ["ACT-002"],
+      "source_quote": "An automated workflow validates the extracted totals against the purchase order in the ERP system",
+      "label": "AUTOMATION",
+      "personal_data": false,
+      "affects_individual": false,
+      "needs_review": false
+    },
+    {
+      "id": "ACT-004",
+      "name": "Schedule automatic payment in ERP",
+      "actor": "ERP System",
+      "depends_on": ["ACT-003"],
+      "source_quote": "the ERP schedules payment automatically",
+      "label": "AUTOMATION",
+      "personal_data": false,
+      "affects_individual": false,
+      "needs_review": false
+    },
+    {
+      "id": "ACT-005",
+      "name": "Inspect discrepancy and approve or reject payment",
+      "actor": "Accounts Payable Clerk",
+      "depends_on": ["ACT-003"],
+      "source_quote": "an accounts payable clerk inspects the discrepancy and approves or rejects payment",
+      "label": "HUMAN",
+      "personal_data": false,
+      "affects_individual": false,
+      "needs_review": false
+    }
+  ]
+}
